@@ -19,7 +19,7 @@ class Loan : IComparable<Loan>
         LoanDate = loanDate;
     }
 
-    // Bonus: DueDate'e göre sıralama
+    
     public int CompareTo(Loan? other)
     {
         if (other == null) return 1;
@@ -31,14 +31,14 @@ class Program
 {
     static void Main()
     {
-        // 1. Üye adı ve kitap başlığını oku, Trim ile temizle
+        
         Console.Write("Üye Adı: ");
         string member = (Console.ReadLine() ?? "").Trim();
 
         Console.Write("Kitap Adı: ");
         string title = (Console.ReadLine() ?? "").Trim();
 
-        // 2. Kitap kodunu doğrula (Örn: LIB-2026-0042)
+        
         string bookCode;
         while (true)
         {
@@ -57,7 +57,7 @@ class Program
         DateTime loanDate = DateTime.Today;
         Loan loan = new Loan(title, member, bookCode, loanDate);
 
-        // 3. İade tarihini metin olarak oku ve TryParseExact ile çevir
+        
         DateTime returnDate;
         while (true)
         {
@@ -71,11 +71,11 @@ class Program
             Console.WriteLine("Geçersiz format! Lütfen gg.AA.yyyy şeklinde girin (Örn: 28.12.2026).");
         }
 
-        // 4. Gecikme günü ve ceza hesaplama (günlük 5 TL, gecikme yoksa 0 TL)
+        
         int lateDays = (returnDate - loan.DueDate).Days;
         int lateFee = lateDays > 0 ? lateDays * 5 : 0;
 
-        // 5. StringBuilder ile fiş (receipt) oluşturma
+        
         StringBuilder receipt = new StringBuilder();
         receipt.AppendLine("\n========== KÜTÜPHANE FİŞİ ==========");
         receipt.AppendLine($"Üye Adı       : {loan.Member}");
@@ -90,7 +90,7 @@ class Program
 
         Console.WriteLine(receipt.ToString());
 
-        // Bonus: IComparable<Loan> ile sıralama testi
+        
         List<Loan> loans = new List<Loan>
         {
             loan,
